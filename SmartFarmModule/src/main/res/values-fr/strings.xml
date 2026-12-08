@@ -259,13 +259,30 @@
     <string name="error_fetching_devices">"Error fetching devices: "</string>
     <string name="portrait_lock">portrait_lock</string>
     <!-- Dashboard card -->
-    <string name="fruit_status">Tomato Ripeness</string>
+    <string name="fruit_status">Fruit Ripeness</string>
     <string name="fruit_status_icon">Tomato ripeness icon</string>
     <string name="fruit_unknown">No reading</string>
     <string name="fruit_unripe">Unripe</string>
     <string name="fruit_ripening">Ripening</string>
     <string name="fruit_ripe">Ripe</string>
     <string name="fruit_overripe">Overripe</string>
+
+    <!-- Dashboard soil moisture card (title uses soil_moisture above) -->
+    <string name="soil_icon">Icône d\'humidité du sol</string>
+    <string name="soil_dry">Sec</string>
+    <string name="soil_ok">Humide</string>
+    <string name="soil_wet">Détrempé</string>
+
+    <!-- Dashboard light card, light-source mode (tap the card to switch) -->
+    <string name="light_source">Source lumineuse</string>
+    <string name="light_source_icon">Icône de source lumineuse</string>
+    <string name="light_source_sunlight">Soleil</string>
+    <string name="light_source_artificial">Artificielle</string>
+    <string name="light_source_mixed">Mixte</string>
+    <string name="light_source_dark">Sombre</string>
+    <string name="light_source_cct">%1$d K</string>
+    <string name="light_source_flicker">scintillement %1$d%%</string>
+    <string name="card_switch_hint">Touchez pour alterner entre luminosité et source lumineuse</string>
 
     <!-- Alert titles and messages saved to Firestore -->
     <string name="alert_ripening_title">Tomato is ripening</string>
@@ -279,6 +296,73 @@
     <string name="fruit_alert_summary">%1$d fruit alert(s) detected for your tomatoes.</string>
     <string name="fruit_no_alerts">No fruit alerts. Your tomatoes are on track.</string>
     <string name="fruit_system_ok">No ripeness changes to report. Your tomatoes are being monitored.</string>
-    <string name="fruit_detected_title">Fruit detected</string>
-    <string name="fruit_detected_msg">Tomato</string>
-    </resources>
+    <string name="keycard_detected_title">Carte détectée</string>
+    <string name="keycard_detected_msg">UID : %1$s</string>
+    <string name="pump_running_title">Pompe en marche</string>
+    <string name="pump_running_msg">Arrosage en cours</string>
+
+    <!-- Sensor control panel -->
+    <string name="sensor_control">Sensor Control</string>
+    <string name="sensor_color">Color Sensor (Ripeness)</string>
+    <string name="sensor_humidity">Humidity Sensor</string>
+    <string name="sensor_temperature">Temperature Sensor</string>
+    <string name="sensor_light">Light Sensor</string>
+    <string name="sensor_toast_on">%1$s ON</string>
+    <string name="sensor_toast_off">%1$s OFF</string>
+    <string name="sensor_offline_queued">Offline: Command queued</string>
+    <string name="sensor_off">Off</string>
+    <string name="sensor_value_none">--</string>
+    
+    <!-- Camera feed -->
+    <string name="camera_offline">Caméra hors ligne – disponible uniquement sur votre réseau domestique</string>
+    <string name="camera_retry">Réessayer</string>
+    <string name="camera_live">● EN DIRECT</string>
+    <string name="camera_feed_desc">Flux vidéo en direct de la plante</string>
+    <string name="camera_close_desc">Fermer la caméra plein écran</string>
+    <string name="pref_camera_category">Caméra</string>
+    <string name="pref_camera_url_title">URL du flux de la caméra</string>
+    <string name="camera_live_feed_title">Flux caméra en direct</string>
+    <string name="camera_expand_desc">Afficher le flux caméra en direct</string>
+    <string name="camera_collapse_desc">Masquer le flux caméra en direct</string>
+
+    <!-- Arrosage automatique -->
+    <string name="watering_title">Arrosage automatique</string>
+    <string name="watering_threshold">Arroser quand l\'humidité est sous %1$d %%</string>
+    <string name="watering_last">Dernier arrosage : %1$s</string>
+    <string name="watering_never">Jamais</string>
+    <string name="watering_just_now">À l\'instant</string>
+    <string name="watering_min_ago">il y a %1$d min</string>
+    <string name="watering_h_ago">il y a %1$d h</string>
+    <string name="watering_d_ago">il y a %1$d j</string>
+    <string name="watering_seconds_suffix">%1$s (%2$d s)</string>
+    <string name="watering_now">Arroser maintenant</string>
+    <string name="watering_sent">Envoyé au Pi…</string>
+    <string name="watering_status_ready">Prêt – le sol est assez humide</string>
+    <string name="watering_status_waiting_dry">Sol sec – arrosage dans moins d\'une minute</string>
+    <string name="watering_status_soaking">Absorption – 10 min entre deux arrosages</string>
+    <string name="watering_status_daily_limit">Limite du jour atteinte (12 arrosages)</string>
+    <string name="watering_status_sensor_unavailable">Capteur d\'humidité en panne – arrosage en pause</string>
+    <string name="watering_status_disabled">Arrosage automatique désactivé</string>
+    <string name="watering_status_watering">Arrosage en cours…</string>
+    <string name="watering_status_unknown">En attente du Pi…</string>
+
+    <!-- Camera ripeness -->
+    <string name="ripeness_title">Maturité</string>
+    <string name="ripeness_updated">Mis à jour %1$s</string>
+    <string name="ripeness_just_now">à l\'instant</string>
+    <string name="ripeness_min_ago">il y a %1$d min</string>
+    <string name="ripeness_h_ago">il y a %1$d h</string>
+    <string name="ripeness_d_ago">il y a %1$d j</string>
+    <string name="ripeness_count_ripe">%1$d mûr(s)</string>
+    <string name="ripeness_count_half_ripe">%1$d mi-mûr(s)</string>
+    <string name="ripeness_count_unripe">%1$d vert(s)</string>
+    <string name="ripeness_waiting">En attente de la première vérification</string>
+    <string name="ripeness_no_chilis">Aucun piment visible</string>
+    <string name="ripeness_too_dark">En pause – trop sombre pour la caméra</string>
+    <string name="ripeness_camera_unavailable">Caméra injoignable</string>
+    <string name="ripeness_model_unavailable">Modèle de maturité non chargé</string>
+    <string name="ripeness_photo_desc">Dernière photo de la plante avec les piments détectés</string>
+    <string name="ripeness_alert_title">Piment prêt à récolter</string>
+    <string name="ripeness_alert_msg">Un piment de votre plante est mûr.</string>
+    <string name="ripeness_credit">Modèle de maturité entraîné sur le jeu de données Pongleng de « Maturity level of Chili » (Roboflow Universe), CC BY 4.0.</string>
+</resources>

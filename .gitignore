@@ -20,6 +20,8 @@ __pycache__/
 venv/
 .venv/
 oled-env/
+oled-env.zip
+
 
 # Created by https://www.toptal.com/developers/gitignore/api/androidstudio
 # Edit at https://www.toptal.com/developers/gitignore?templates=androidstudio
@@ -157,3 +159,10 @@ fabric.properties
 
 # End of https://www.toptal.com/developers/gitignore/api/androidstudio
 /.idea/androidTestResultsUserPreferences.xml
+
+# Python
+__pycache__/
+*.pyc
+
+# Ultralytics base weights downloaded during training
+/yolov8n*.pt

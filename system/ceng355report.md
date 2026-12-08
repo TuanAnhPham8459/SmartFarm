@@ -75,8 +75,10 @@ Smart Farm is an application that provides real-time environmental monitoring an
 [8.0 References](#80-references)  
 
 ## List of Figures   
-[Figure 1: Gantt Chart]
-<img width="975" height="626" alt="image" src="https://github.com/user-attachments/assets/052a5575-2bcb-4f45-b823-24c181d9939d" />
+Figure 1: Gantt Chart
+Figure 2: BME688 Environmental Sensor Mounted in Enclosure
+Figure 3: ID-12LA RFID Reader Mounted in Enclosure
+Figure 4: Front View of Assembled Unit (OLED Bonnet, VEML7700, OPT4048)
 
 ## 1.0 Introduction   
 ### 1.1 Background   
@@ -85,6 +87,7 @@ Smart Farm is an application that provides real-time environmental monitoring an
 Insert Gantt Chart.     
 ###### Figure 1: Gantt Chart 
 <img width="975" height="626" alt="image" src="https://github.com/user-attachments/assets/ed5eeef6-190c-4ed9-8a18-bd3b4734c755" />
+
 
 
 ## 2.0 Hardware Development Platform Report/Build Instructions   
@@ -110,6 +113,15 @@ Insert Gantt Chart.
 [Mobile Deliverable 5](</docs/deliverable5/IoTInnovators - Smart Farm - Deliverable 5.pdf>)   
 
 ## 4.0 Integration   
+Figure 2: BME688 Environmental Sensor Mounted in Enclosure
+<img width="975" height="626" alt="image" src="https://github.com/ChauViCuongNguyen4611/SmartFarm/blob/master/hardware/images/bme.jpg?raw=true" />
+
+Figure 3: ID-12LA RFID Reader Mounted in Enclosure
+<img width="975" height="626" alt="image" src="https://github.com/ChauViCuongNguyen4611/SmartFarm/blob/master/hardware/images/reader.jpg?raw=true" />
+
+Figure 4: Front View of Assembled Unit (OLED Bonnet, VEML7700, OPT4048)
+<img width="975" height="626" alt="image" src="https://github.com/ChauViCuongNguyen4611/SmartFarm/blob/master/hardware/images/up_front.jpg?raw=true" />
+
 ### 4.1 Enterprise Wireless Connectivity   
 ### 4.2 Database Configuration   
 ### 4.3 Network and Security Considerations   

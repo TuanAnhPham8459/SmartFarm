@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
 
     <!-- Preferences Section -->
@@ -34,6 +35,24 @@
             android:defaultValue="true"
             android:icon="@drawable/ic_notif"/>
 
+
+    </PreferenceCategory>
+
+
+
+    <!-- Camera -->
+
+    <PreferenceCategory
+        android:title="@string/pref_camera_category">
+
+        <EditTextPreference
+            android:key="camera_stream_url"
+            android:title="@string/pref_camera_url_title"
+            android:defaultValue="http://10.0.0.103:8080/stream"
+            android:inputType="textUri"
+            android:singleLine="true"
+            android:icon="@drawable/ip_addr_ic"
+            app:useSimpleSummaryProvider="true"/>
 
     </PreferenceCategory>
 

@@ -641,19 +641,21 @@ public class MainActivity extends BaseActivity {
         boolean useFahrenheit = UnitUtils.isFahrenheit(this);
         String unit = UnitUtils.getTemperatureUnit(useFahrenheit);
 
-        if (data.getTemperature() > 35) {
-            double displayTemp = UnitUtils.convertTemperature(data.getTemperature(), useFahrenheit);
-            newAlerts.add(new AlertModel("High Temperature",
-                    String.format(Locale.getDefault(), "Temperature reached %.1f%s. Too hot!", displayTemp, unit),
-                    "Critical"));
-        } else if (data.getTemperature() < 18) {
-            double displayTemp = UnitUtils.convertTemperature(data.getTemperature(), useFahrenheit);
-            newAlerts.add(new AlertModel("Low Temperature",
-                    String.format(Locale.getDefault(), "Temperature dropped to %.1f%s. Too cold!", displayTemp, unit),
-                    "Warning"));
+        if (data.hasTemperature()) {
+            if (data.getTemperature() > 35) {
+                double displayTemp = UnitUtils.convertTemperature(data.getTemperature(), useFahrenheit);
+                newAlerts.add(new AlertModel("High Temperature",
+                        String.format(Locale.getDefault(), "Temperature reached %.1f%s. Too hot!", displayTemp, unit),
+                        "Critical"));
+            } else if (data.getTemperature() < 18) {
+                double displayTemp = UnitUtils.convertTemperature(data.getTemperature(), useFahrenheit);
+                newAlerts.add(new AlertModel("Low Temperature",
+                        String.format(Locale.getDefault(), "Temperature dropped to %.1f%s. Too cold!", displayTemp, unit),
+                        "Warning"));
+            }
         }
 
-        if (data.getHumidity() > 80) {
+        if (data.hasHumidity() && data.getHumidity() > 80) {
             newAlerts.add(new AlertModel("High Humidity",
                     String.format(Locale.getDefault(), "Humidity is at %.1f%%. Risk of mold.", data.getHumidity()),
                     "Warning"));
@@ -662,7 +664,7 @@ public class MainActivity extends BaseActivity {
         for (AlertModel alert : newAlerts) {
             // Save to Firestore
             FireStoreService.getInstance().getAlertManager().saveAlert(deviceId, alert, null);
-            
+
             // Show System Notification
             notificationHelper.showNotification(alert.getTitle(), alert.getMessage(), alert.getSeverity());
         }

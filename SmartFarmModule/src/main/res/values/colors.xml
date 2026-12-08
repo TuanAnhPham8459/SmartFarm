@@ -38,6 +38,16 @@
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#757575</color>
 
+    <!-- Light source card -->
+    <color name="light_sun">#F9A825</color>
+    <color name="light_artificial">#5C6BC0</color>
+    <color name="light_mixed">#EF6C00</color>
+    <color name="light_dark">#78909C</color>
+
+    <!-- Soil moisture card -->
+    <color name="soil_wet">#0288D1</color>
+    <color name="soil_brown">#8D6E63</color>
+
 
 
 </resources>

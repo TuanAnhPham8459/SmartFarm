@@ -107,11 +107,47 @@ public class SensorDataManager extends BaseFireStoreManager {
                     model.setHumidity(hum);
                     model.setLight(lux);
                     model.setTimestamp(finalTimestamp);
+
+                    // 5. OPT4048 color (fruit ripeness) and the Pi's light-source decision
+                    Object optObj = readingDoc.get("opt4048");
+                    if (optObj instanceof java.util.Map) {
+                        java.util.Map<?, ?> map = (java.util.Map<?, ?>) optObj;
+                        Double cx = number(map, "cie_x");
+                        Double cy = number(map, "cie_y");
+                        Double cl = number(map, "lux");
+                        if (cx != null) model.setCieX(cx);
+                        if (cy != null) model.setCieY(cy);
+                        if (cl != null) model.setColorLux(cl);
+                    }
+                    Object lsObj = readingDoc.get("light_source");
+                    if (lsObj instanceof java.util.Map) {
+                        java.util.Map<?, ?> map = (java.util.Map<?, ?>) lsObj;
+                        Object source = map.get("source");
+                        if (source instanceof String) model.setLightSource((String) source);
+                        model.setLightCct(number(map, "cct"));
+                        model.setFlickerPct(number(map, "flicker_pct"));
+                    }
+
+                    // 6. STEMMA soil sensor
+                    Object soilObj = readingDoc.get("soil");
+                    if (soilObj instanceof java.util.Map) {
+                        java.util.Map<?, ?> map = (java.util.Map<?, ?>) soilObj;
+                        model.setSoilMoisturePct(number(map, "moisture_pct"));
+                        model.setSoilTemperature(number(map, "temperature"));
+                        Object status = map.get("status");
+                        if (status instanceof String) model.setSoilStatus((String) status);
+                    }
                     String mac = readingDoc.getReference().getParent().getParent() != null ?
                             readingDoc.getReference().getParent().getParent().getId() : null;
                     model.setMacAddress(mac);
                     return model;
                 });
+    }
+
+    /** Returns map.get(key) as a Double, or null if it is missing or not a number. */
+    private static Double number(java.util.Map<?, ?> map, String key) {
+        Object value = map.get(key);
+        return value instanceof Number ? ((Number) value).doubleValue() : null;
     }
 
     // ============================================================

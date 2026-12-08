@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Camera live feed" card, included at the end of the Control Panel list.
+     Closed by default; tap the header to open/close, tap the video for full screen. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cameraCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="5dp">
+
+    <ca.iot.innovators.smart.farm.camera.CameraCardView
+        android:id="@+id/cameraCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface" />
+</com.google.android.material.card.MaterialCardView>

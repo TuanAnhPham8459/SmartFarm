@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain http is allowed so the app can show the Pi camera, whose address the
+  user can change in Settings (domain-config cannot express "any LAN address").
+  MjpegStreamer refuses any camera host that is not on the local network, and
+  everything else in the app (Firebase) uses https.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

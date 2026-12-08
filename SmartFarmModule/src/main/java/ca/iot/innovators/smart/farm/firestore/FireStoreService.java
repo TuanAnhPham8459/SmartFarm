@@ -11,6 +11,7 @@ public class FireStoreService {
     private final DeviceManager deviceManager;
     private final DeviceControlManager deviceControlManager;
     private final AlertManager alertManager;
+    private final RipenessManager ripenessManager;
     private String selectedDeviceId; // MAC Address
 
     private static final String PREF_LAST_DEVICE = "last_selected_device_mac";
@@ -21,6 +22,7 @@ public class FireStoreService {
         this.deviceManager = new DeviceManager();
         this.deviceControlManager = new DeviceControlManager();
         this.alertManager = new AlertManager();
+        this.ripenessManager = new RipenessManager();
     }
 
     public static synchronized  FireStoreService getInstance() {
@@ -39,6 +41,8 @@ public class FireStoreService {
     public DeviceControlManager getDeviceControlManager() { return deviceControlManager; }
 
     public AlertManager getAlertManager() { return alertManager; }
+
+    public RipenessManager getRipenessManager() { return ripenessManager; }
 
     public String getSelectedDeviceId() {
         return selectedDeviceId;

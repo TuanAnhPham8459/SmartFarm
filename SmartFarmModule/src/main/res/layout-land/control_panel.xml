@@ -16,7 +16,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/device_control"
+            android:text="@string/sensor_control"
             android:textSize="22sp"
             android:textStyle="bold"
             android:textColor="?android:attr/textColorPrimary"
@@ -31,7 +31,7 @@
             android:alignmentMode="alignMargins"
             android:columnOrderPreserved="false">
 
-            <!-- Irrigation Pump -->
+            <!-- Color Sensor (fruit ripeness) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="100dp"
@@ -41,16 +41,16 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_irrigation_pump"/>
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_leaf" tools:ignore="ContentDescription"/>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/irrigation_pump" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
-                        <TextView android:id="@+id/tvPumpStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ON" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sensor_color" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
+                        <TextView android:id="@+id/tvColorSensorStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
                     </LinearLayout>
-                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchPump" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchColorSensor" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Cooling Fan -->
+            <!-- Humidity Sensor -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="100dp"
@@ -60,16 +60,16 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_cool_fan"/>
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_humidity" tools:ignore="ContentDescription"/>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cooling_fan" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
-                        <TextView android:id="@+id/tvFanStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OFF" android:textColor="?android:attr/textColorSecondary" android:textStyle="bold" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sensor_humidity" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
+                        <TextView android:id="@+id/tvHumiditySensorStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
                     </LinearLayout>
-                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchFan" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchHumiditySensor" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Grow Light -->
+            <!-- Temperature Sensor -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="100dp"
@@ -79,16 +79,16 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_light"/>
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_temp" tools:ignore="ContentDescription"/>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/grow_light" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
-                        <TextView android:id="@+id/tvLightStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ON" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sensor_temperature" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
+                        <TextView android:id="@+id/tvTemperatureSensorStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
                     </LinearLayout>
-                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchLight" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchTemperatureSensor" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Auto Mode -->
+            <!-- Light Sensor -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="100dp"
@@ -98,16 +98,30 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_auto_mode"/>
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_light" tools:ignore="ContentDescription"/>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/auto_mode" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Automatic Mode" android:textSize="11sp" android:textColor="?android:attr/textColorSecondary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sensor_light" android:textStyle="bold" android:textSize="14sp" android:textColor="?android:attr/textColorPrimary"/>
+                        <TextView android:id="@+id/tvLightSensorStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on" android:textColor="@color/status_ok" android:textStyle="bold" android:textSize="16sp"/>
                     </LinearLayout>
-                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchAutoMode" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchLightSensor" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
         </GridLayout>
+
+        <!-- Auto watering -->
+        <include
+            layout="@layout/watering_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp" />
+
+        <!-- Live camera -->
+        <include
+            layout="@layout/camera_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp" />
 
     </LinearLayout>
 </ScrollView>

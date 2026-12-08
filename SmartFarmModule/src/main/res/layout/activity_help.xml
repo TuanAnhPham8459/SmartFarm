@@ -174,6 +174,15 @@
             android:backgroundTint="@color/dark_green"
             app:cornerRadius="28dp"/>
 
+        <!-- Dataset credit (CC BY 4.0) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/ripeness_credit"
+            android:textSize="12sp"
+            android:textColor="@color/gray"/>
+
     </LinearLayout>
 
 </ScrollView>

@@ -271,7 +271,82 @@
                     </com.google.android.material.card.MaterialCardView>
 
 
-                    <!-- Card 3 -->
+                    <!-- Card 3: Light level OR light source (tap to switch) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardLight"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/card_switch_hint"
+                        style="@style/DashboardCard">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/ivLightIcon"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:src="@drawable/ic_light"
+                                    tools:ignore="ContentDescription" />
+
+                                <TextView
+                                    android:id="@+id/tvLightTitle"
+                                    android:text="@string/light"
+                                    android:textSize="16sp"
+                                    android:layout_marginTop="6dp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"/>
+
+                                <TextView
+                                    android:id="@+id/tvLightValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textSize="24sp"
+                                    android:textStyle="bold"
+                                    android:maxLines="1"
+                                    android:textColor="?android:attr/textColorPrimary"
+                                    android:layout_marginTop="2dp"/>
+
+                                <!-- Light-source mode only: "5600 K · flicker 2%" -->
+                                <TextView
+                                    android:id="@+id/tvLightDetail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="12sp"
+                                    android:maxLines="1"
+                                    android:textColor="?android:attr/textColorSecondary"
+                                    android:visibility="gone"/>
+
+                            </LinearLayout>
+
+                            <!-- Hint that the card can be switched -->
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="top|end"
+                                android:layout_margin="10dp"
+                                android:src="@drawable/ic_swap"
+                                android:importantForAccessibility="no"
+                                tools:ignore="ContentDescription" />
+
+                        </FrameLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+                    <!-- Card 4: Soil moisture (STEMMA soil sensor) -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="140dp"
@@ -283,80 +358,54 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="center"
-                            android:orientation="vertical"
-                            tools:ignore="UseCompoundDrawables">
+                            android:orientation="vertical">
 
                             <ImageView
                                 android:layout_width="40dp"
                                 android:layout_height="40dp"
-                                android:src="@drawable/ic_light"
-                                tools:ignore="ContentDescription" />
+                                android:src="@drawable/ic_soil"
+                                android:contentDescription="@string/soil_icon" />
 
                             <TextView
-                                android:text="@string/light"
+                                android:text="@string/soil_moisture"
                                 android:textSize="16sp"
-                                android:layout_marginTop="8dp"
+                                android:layout_marginTop="6dp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"/>
 
                             <TextView
-                                android:id="@+id/tvLightValue"
+                                android:id="@+id/tvSoilValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="--"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
+                                android:maxLines="1"
                                 android:textColor="?android:attr/textColorPrimary"
-                                android:layout_marginTop="4dp"/>
+                                android:layout_marginTop="2dp"/>
 
-                        </LinearLayout>
-
-                    </com.google.android.material.card.MaterialCardView>
-
-
-                    <!-- Card 4: Tomato ripeness -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="0dp"
-                        android:layout_height="140dp"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="8dp"
-                        style="@style/DashboardCard">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            tools:ignore="UseCompoundDrawables">
-
-                            <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:src="@drawable/ic_leaf"
-                                android:contentDescription="@string/fruit_status_icon" />
-
+                            <!-- "Dry · 21.4°C" -->
                             <TextView
-                                android:text="@string/fruit_status"
-                                android:textSize="16sp"
-                                android:layout_marginTop="8dp"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"/>
-
-                            <TextView
-                                android:id="@+id/tvFruitStatusValue"
+                                android:id="@+id/tvSoilDetail"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/fruit_unknown"
-                                android:textSize="22sp"
-                                android:textStyle="bold"
-                                android:textColor="?android:attr/textColorPrimary"
-                                android:layout_marginTop="4dp"/>
+                                android:textSize="12sp"
+                                android:maxLines="1"
+                                android:textColor="?android:attr/textColorSecondary"
+                                android:visibility="gone"/>
 
                         </LinearLayout>
 
                     </com.google.android.material.card.MaterialCardView>
 
                 </GridLayout>
+
+                <!-- Camera ripeness -->
+                <include
+                    layout="@layout/ripeness_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
